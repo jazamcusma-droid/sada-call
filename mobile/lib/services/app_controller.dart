@@ -166,6 +166,60 @@ class AppController extends ChangeNotifier {
     }
   }
 
+  Future<bool> updateProfile({
+    required String name,
+    required String color,
+    String? newServerUrl,
+  }) async {
+    final cleanName = name.trim();
+    if (cleanName.isEmpty) {
+      statusBanner = 'يرجى إدخال اسم عرض صالح';
+      notifyListeners();
+      return false;
+    }
+
+    final normalizedUrl = newServerUrl != null && newServerUrl.trim().isNotEmpty
+        ? SignalingService.normalizeUrl(newServerUrl)
+        : serverUrl;
+    final serverChanged = normalizedUrl != serverUrl;
+
+    displayName = cleanName;
+    avatarColor = color;
+    serverUrl = normalizedUrl;
+
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_prefUserId, userId);
+    await prefs.setString(_prefName, displayName);
+    await prefs.setString(_prefColor, avatarColor);
+    await prefs.setString(_prefServerUrl, serverUrl);
+
+    if (serverChanged) {
+      final ok = await connectAndLogin(
+        name: displayName,
+        url: serverUrl,
+        color: avatarColor,
+      );
+      if (ok) {
+        statusBanner = 'تم تحديث الإعدادات وإعادة الاتصال بالخادم';
+        notifyListeners();
+      }
+      return ok;
+    }
+
+    if (connectionStatus == ConnectionStatus.connected &&
+        _signaling.isConnected) {
+      _signaling.register(
+        userId: userId,
+        name: displayName,
+        avatarColor: avatarColor,
+      );
+    }
+
+    statusBanner = 'تم حفظ الملف الشخصي بنجاح';
+    notifyListeners();
+    return true;
+  }
+
   void _scheduleReconnect() {
     _reconnectTimer?.cancel();
     _reconnectTimer = Timer(const Duration(seconds: 4), () async {

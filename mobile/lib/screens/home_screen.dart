@@ -4,6 +4,7 @@ import '../models/user_model.dart';
 import '../services/app_controller.dart';
 import '../theme/app_theme.dart';
 import 'chat_screen.dart';
+import 'settings_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key, required this.controller});
@@ -35,6 +36,14 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
+  void _openSettings() {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => SettingsScreen(controller: widget.controller),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final c = widget.controller;
@@ -48,69 +57,78 @@ class _HomeScreenState extends State<HomeScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Row(
-          children: [
-            CircleAvatar(
-              radius: 19,
-              backgroundColor: parseHexColor(c.avatarColor),
-              child: Text(
-                PeerUser(
-                  userId: c.userId,
-                  name: c.displayName,
-                  avatarColor: c.avatarColor,
-                ).initials,
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    c.displayName,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+        title: InkWell(
+          borderRadius: BorderRadius.circular(12),
+          onTap: _openSettings,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 4),
+            child: Row(
+              children: [
+                CircleAvatar(
+                  radius: 19,
+                  backgroundColor: parseHexColor(c.avatarColor),
+                  child: Text(
+                    PeerUser(
+                      userId: c.userId,
+                      name: c.displayName,
+                      avatarColor: c.avatarColor,
+                    ).initials,
                     style: const TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w800,
+                      color: Colors.white,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
-                  Row(
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Container(
-                        width: 8,
-                        height: 8,
-                        decoration: BoxDecoration(
-                          color: isConnected ? AppTheme.online : AppTheme.busy,
-                          shape: BoxShape.circle,
+                      Text(
+                        c.displayName,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w800,
                         ),
                       ),
-                      const SizedBox(width: 5),
-                      Text(
-                        isConnected
-                            ? 'متصل • ${c.otherUsers.length} متاح'
-                            : 'جاري إعادة الاتصال...',
-                        style: const TextStyle(
-                          fontSize: 12,
-                          color: Color(0xFF64748B),
-                        ),
+                      Row(
+                        children: [
+                          Container(
+                            width: 8,
+                            height: 8,
+                            decoration: BoxDecoration(
+                              color: isConnected
+                                  ? AppTheme.online
+                                  : AppTheme.busy,
+                              shape: BoxShape.circle,
+                            ),
+                          ),
+                          const SizedBox(width: 5),
+                          Text(
+                            isConnected
+                                ? 'متصل • ${c.otherUsers.length} متاح'
+                                : 'جاري إعادة الاتصال...',
+                            style: const TextStyle(
+                              fontSize: 12,
+                              color: Color(0xFF64748B),
+                            ),
+                          ),
+                        ],
                       ),
                     ],
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
-          ],
+          ),
         ),
         actions: [
           IconButton(
-            tooltip: 'تسجيل الخروج',
-            onPressed: c.logout,
-            icon: const Icon(Icons.logout_rounded),
+            tooltip: 'الملف الشخصي والإعدادات',
+            onPressed: _openSettings,
+            icon: const Icon(Icons.settings_outlined),
           ),
         ],
       ),

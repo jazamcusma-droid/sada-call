@@ -2,6 +2,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sada_call/main.dart';
 import 'package:sada_call/models/user_model.dart';
+import 'package:sada_call/screens/settings_screen.dart';
+import 'package:sada_call/services/app_controller.dart';
 import 'package:sada_call/services/signaling_service.dart';
 import 'package:sada_call/services/webrtc_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -62,5 +64,42 @@ void main() {
     expect(find.text('قولوب'), findsOneWidget);
     expect(find.text('اتصال ودخول'), findsOneWidget);
     expect(find.byType(TextField), findsNWidgets(2));
+  });
+
+  testWidgets('SettingsScreen updates profile name and persists it', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({
+      'user_id': 'u123',
+      'display_name': 'نوردين حسن',
+      'avatar_color': '#0F766E',
+      'server_url': 'wss://sada-call-server.onrender.com',
+    });
+    final controller = AppController();
+    await controller.loadSavedProfile();
+
+    await tester.pumpWidget(
+      MaterialApp(
+        builder: (context, child) => Directionality(
+          textDirection: TextDirection.rtl,
+          child: child ?? const SizedBox.shrink(),
+        ),
+        home: SettingsScreen(controller: controller),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('الملف الشخصي والإعدادات'), findsOneWidget);
+    expect(find.text('نوردين حسن'), findsWidgets);
+
+    final ok = await controller.updateProfile(
+      name: 'أحمد سالم',
+      color: '#0284C7',
+    );
+    expect(ok, isTrue);
+    expect(controller.displayName, 'أحمد سالم');
+    expect(controller.avatarColor, '#0284C7');
+
+    controller.dispose();
   });
 }
