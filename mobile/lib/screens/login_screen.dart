@@ -57,29 +57,31 @@ class _LoginScreenState extends State<LoginScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Container(
-                    width: 84,
-                    height: 84,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      gradient: const LinearGradient(
-                        colors: [AppTheme.primary, AppTheme.accent],
-                        begin: Alignment.topRight,
-                        end: Alignment.bottomLeft,
-                      ),
-                      borderRadius: BorderRadius.circular(26),
-                      boxShadow: [
-                        BoxShadow(
-                          color: AppTheme.primary.withValues(alpha: 0.28),
-                          blurRadius: 20,
-                          offset: const Offset(0, 10),
+                  Center(
+                    child: Container(
+                      width: 84,
+                      height: 84,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        gradient: const LinearGradient(
+                          colors: [AppTheme.primary, AppTheme.accent],
+                          begin: Alignment.topRight,
+                          end: Alignment.bottomLeft,
                         ),
-                      ],
-                    ),
-                    child: const Icon(
-                      Icons.wifi_calling_3_rounded,
-                      color: Colors.white,
-                      size: 42,
+                        borderRadius: BorderRadius.circular(26),
+                        boxShadow: [
+                          BoxShadow(
+                            color: AppTheme.primary.withValues(alpha: 0.28),
+                            blurRadius: 20,
+                            offset: const Offset(0, 10),
+                          ),
+                        ],
+                      ),
+                      child: const Icon(
+                        Icons.wifi_calling_3_rounded,
+                        color: Colors.white,
+                        size: 42,
+                      ),
                     ),
                   ),
                   const SizedBox(height: 20),
@@ -141,13 +143,13 @@ class _LoginScreenState extends State<LoginScreen> {
                             textInputAction: TextInputAction.done,
                             onSubmitted: (_) => _submit(),
                             decoration: const InputDecoration(
-                              hintText: 'ws://192.168.1.10:8080',
+                              hintText: 'wss://sada-call-server.onrender.com',
                               prefixIcon: Icon(Icons.dns_outlined),
                             ),
                           ),
                           const SizedBox(height: 8),
                           const Text(
-                            'للمحاكي: ws://10.0.2.2:8080 • للهاتف على نفس الشبكة: استخدم عنوان IP الخاص بجهازك',
+                            'ضع رابط الخادم السحابي (wss://...) أو رابط Render.com',
                             style: TextStyle(
                               fontSize: 12,
                               color: Color(0xFF64748B),
@@ -165,7 +167,8 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                           const SizedBox(height: 10),
                           Wrap(
-                            spacing: 10,
+                            alignment: WrapAlignment.center,
+                            spacing: 12,
                             runSpacing: 10,
                             children: kAvatarPalette.map((hex) {
                               final color = parseHexColor(hex);
