@@ -10,7 +10,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   test('SignalingService.normalizeUrl adds ws scheme when omitted', () {
-    expect(SignalingService.normalizeUrl(''), 'ws://10.0.2.2:8080');
+    expect(
+      SignalingService.normalizeUrl(''),
+      'wss://sada-call-server.onrender.com',
+    );
     expect(
       SignalingService.normalizeUrl('192.168.1.5:8080'),
       'ws://192.168.1.5:8080',

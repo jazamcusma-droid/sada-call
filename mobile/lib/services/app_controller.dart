@@ -35,7 +35,7 @@ class AppController extends ChangeNotifier {
   String userId = '';
   String displayName = '';
   String avatarColor = kAvatarPalette.first;
-  String serverUrl = 'ws://10.0.2.2:8080';
+  String serverUrl = SignalingService.defaultServerUrl;
 
   ConnectionStatus connectionStatus = ConnectionStatus.disconnected;
   String? lastError;
@@ -113,7 +113,14 @@ class AppController extends ChangeNotifier {
     userId = prefs.getString(_prefUserId) ?? _uuid.v4().substring(0, 8);
     displayName = prefs.getString(_prefName) ?? '';
     avatarColor = prefs.getString(_prefColor) ?? kAvatarPalette.first;
-    serverUrl = prefs.getString(_prefServerUrl) ?? 'ws://10.0.2.2:8080';
+    final savedUrl = prefs.getString(_prefServerUrl);
+    if (savedUrl == null ||
+        savedUrl.trim().isEmpty ||
+        savedUrl.trim() == 'ws://10.0.2.2:8080') {
+      serverUrl = SignalingService.defaultServerUrl;
+    } else {
+      serverUrl = savedUrl;
+    }
     isInitialized = true;
     notifyListeners();
   }

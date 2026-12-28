@@ -17,9 +17,11 @@ class SignalingService {
 
   bool get isConnected => _channel != null;
 
+  static const String defaultServerUrl = 'wss://sada-call-server.onrender.com';
+
   static String normalizeUrl(String raw) {
     final trimmed = raw.trim();
-    if (trimmed.isEmpty) return 'ws://10.0.2.2:8080';
+    if (trimmed.isEmpty) return defaultServerUrl;
     if (trimmed.startsWith('ws://') || trimmed.startsWith('wss://')) {
       return trimmed;
     }
