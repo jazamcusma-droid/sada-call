@@ -1,0 +1,13 @@
+{
+  "name": "sada-call-server",
+  "version": "1.0.0",
+  "description": "WebSocket signaling and chat server for Sada Call VoIP Android app",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "test": "node test.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

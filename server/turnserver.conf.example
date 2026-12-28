@@ -1,0 +1,23 @@
+# Example coturn configuration for Sada Call (TURN relay)
+# Replace YOUR_PUBLIC_IP, YOUR_DOMAIN, and change credentials before production!
+
+listening-port=3478
+tls-listening-port=5349
+fingerprint
+lt-cred-mech
+
+realm=YOUR_DOMAIN
+user=sada_turn:CHANGE_ME_STRONG_PASSWORD
+
+# Public IP of this VPS (required behind cloud NAT such as AWS/GCP/Hetzner)
+external-ip=YOUR_PUBLIC_IP
+
+# Relay port range (open UDP 49152-49200 in firewall)
+min-port=49152
+max-port=49200
+
+# Security hardening
+no-multicast-peers
+no-loopback-peers
+no-cli
+log-file=stdout

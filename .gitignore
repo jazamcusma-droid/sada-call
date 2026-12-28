@@ -1,0 +1,25 @@
+# Dependencies
+server/node_modules/
+
+# Secrets & local configs
+server/.env
+server/turnserver.conf
+
+# Flutter build & generated files
+mobile/.dart_tool/
+mobile/.packages
+mobile/build/
+mobile/.flutter-plugins
+mobile/.flutter-plugins-dependencies
+mobile/android/.gradle/
+mobile/android/local.properties
+mobile/android/app/debug/
+mobile/android/app/profile/
+mobile/android/app/release/
+mobile/android/captures/
+
+# IDE & OS
+.vscode/
+.idea/
+*.iml
+.DS_Store

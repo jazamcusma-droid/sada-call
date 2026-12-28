@@ -1,0 +1,27 @@
+services:
+  signaling:
+    build:
+      context: ./server
+    container_name: sada-call-signaling
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    env_file:
+      - path: ./server/.env
+        required: false
+    environment:
+      - PORT=8080
+      - HOST=0.0.0.0
+
+  # Optional TURN relay server: start with `docker compose --profile turn up -d`
+  # Make sure to copy server/turnserver.conf.example -> server/turnserver.conf first.
+  coturn:
+    image: coturn/coturn:4.6-alpine
+    container_name: sada-call-turn
+    restart: unless-stopped
+    profiles:
+      - turn
+    network_mode: host
+    volumes:
+      - ./server/turnserver.conf:/etc/coturn/turnserver.conf:ro
+    command: ["-c", "/etc/coturn/turnserver.conf"]
