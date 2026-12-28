@@ -53,7 +53,7 @@ class _SadaCallAppState extends State<SadaCallApp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'صدى للمكالمات',
+      title: 'قولوب',
       debugShowCheckedModeBanner: false,
       scaffoldMessengerKey: _messengerKey,
       theme: AppTheme.light(),

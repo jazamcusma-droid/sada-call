@@ -59,7 +59,7 @@ void main() {
     await tester.pumpWidget(const SadaCallApp());
     await tester.pumpAndSettle();
 
-    expect(find.text('صدى للمكالمات'), findsOneWidget);
+    expect(find.text('قولوب'), findsOneWidget);
     expect(find.text('اتصال ودخول'), findsOneWidget);
     expect(find.byType(TextField), findsNWidgets(2));
   });

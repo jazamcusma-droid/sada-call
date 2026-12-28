@@ -62,7 +62,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
-          name: "صدى للمكالمات - أحدث نسخة APK"
+          name: "قولوب - أحدث نسخة APK"
           make_latest: "true"
           body: |
             نسخة أندرويد جاهزة للتنزيل والتثبيت المباشر (بدون فك ضغط):
