@@ -7,6 +7,9 @@ on:
     branches: [main, master]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   server:
     name: Signaling Server Tests
@@ -32,7 +35,7 @@ jobs:
         working-directory: mobile
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "17"
@@ -43,8 +46,28 @@ jobs:
       - run: flutter pub get
       - run: flutter analyze
       - run: flutter test
-      - run: flutter build apk --debug
+      - run: flutter build apk --release --split-per-abi
+      - name: Prepare APK filenames
+        run: |
+          mkdir -p ../dist
+          cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk ../dist/sada-call-arm64.apk
+          cp build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk ../dist/sada-call-arm32.apk
+          ls -lh ../dist
       - uses: actions/upload-artifact@v4
         with:
-          name: sada-call-debug-apk
-          path: mobile/build/app/outputs/flutter-apk/app-debug.apk
+          name: sada-call-release-apks
+          path: dist/*.apk
+      - name: Publish GitHub Release
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: "صدى للمكالمات - أحدث نسخة APK"
+          make_latest: "true"
+          body: |
+            نسخة أندرويد جاهزة للتنزيل والتثبيت المباشر (بدون فك ضغط):
+            - **sada-call-arm64.apk** — لمعظم هواتف أندرويد الحديثة (الموصى به).
+            - **sada-call-arm32.apk** — للهواتف الأقدم (32-bit).
+          files: |
+            dist/sada-call-arm64.apk
+            dist/sada-call-arm32.apk
